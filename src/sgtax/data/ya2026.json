@@ -1,0 +1,55 @@
+{
+  "ya": 2026,
+  "income_year": 2025,
+  "status": "verified",
+  "verified_on": "2026-12-17",
+  "sources": [
+    "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates",
+    "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs",
+    "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/special-tax-schemes/srs-contributions",
+    "IRAS YA 2026 Income Tax Calculator for Tax Resident Individuals (cell notes), tax-calculator_residents_ya26.xlsm"
+  ],
+  "brackets": [
+    {"width": 20000, "rate": "0"},
+    {"width": 10000, "rate": "0.02"},
+    {"width": 10000, "rate": "0.035"},
+    {"width": 40000, "rate": "0.07"},
+    {"width": 40000, "rate": "0.115"},
+    {"width": 40000, "rate": "0.15"},
+    {"width": 40000, "rate": "0.18"},
+    {"width": 40000, "rate": "0.19"},
+    {"width": 40000, "rate": "0.195"},
+    {"width": 40000, "rate": "0.20"},
+    {"width": 180000, "rate": "0.22"},
+    {"width": 500000, "rate": "0.23"},
+    {"width": null, "rate": "0.24"}
+  ],
+  "rebate": {"rate": "0", "cap": "0"},
+  "relief_cap": 80000,
+  "earned_income_relief": {
+    "standard": {"below_55": 1000, "age_55_59": 6000, "age_60_plus": 8000},
+    "disability": {"below_55": 4000, "age_55_59": 10000, "age_60_plus": 12000}
+  },
+  "spouse_relief": {"amount": 2000, "disability_amount": 5500, "spouse_income_limit": 8000},
+  "qualifying_child_relief": {"amount": 4000, "disability_amount": 7500},
+  "parent_relief": {
+    "max_dependants": 2,
+    "living_with": 9000,
+    "not_living_with": 5500,
+    "disability_living_with": 14000,
+    "disability_not_living_with": 10000
+  },
+  "life_insurance_relief_cap": 5000,
+  "cpf_cash_top_up": {"self_cap": 8000, "family_cap": 8000, "family_member_income_limit": 8000},
+  "srs": {"cap_citizen_or_spr": 15300, "cap_foreigner": 35700},
+  "donation_deduction_multiplier": "2.5",
+  "cpf": {
+    "income_year": 2025,
+    "ow_ceiling_monthly": 7400,
+    "annual_wage_ceiling": 102000,
+    "bands": [
+      {"max_age": 55, "employee_rate": "0.20", "total_rate": "0.37"}
+    ],
+    "note": "Only the 55-and-below band is loaded for income year 2025. Other age bands require an explicit cpf_employee_override."
+  }
+}
