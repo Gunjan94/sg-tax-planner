@@ -1,0 +1,1604 @@
+[
+  {
+    "name": "sample-employee",
+    "profile": {
+      "ya": 2027,
+      "age": 35,
+      "residency": "citizen_or_spr",
+      "hasDisability": false,
+      "monthlySalary": 7000,
+      "monthsEmployed": 12,
+      "annualBonus": 14000,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 0.0,
+      "cpfEmployeeOverride": null,
+      "spouseSupported": false,
+      "spouseHasDisability": false,
+      "spouseIncome": 0.0,
+      "children": 0,
+      "childrenWithDisability": 0,
+      "lifeInsurancePremiums": 0.0,
+      "cpfCashTopupSelf": 0.0,
+      "cpfCashTopupFamily": 0.0,
+      "srsContribution": 0.0,
+      "saRaTopupHeadroom": null,
+      "familyTopupEligible": false,
+      "parents": []
+    },
+    "result": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "employmentIncome": 9800000,
+      "netEmploymentIncome": 9800000,
+      "totalIncome": 9800000,
+      "donationDeduction": 0,
+      "assessableIncome": 9800000,
+      "reliefs": {
+        "earnedIncomeRelief": 100000,
+        "cpfRelief": 1960000
+      },
+      "reliefsClaimed": 2060000,
+      "reliefsAllowed": 2060000,
+      "reliefCapApplied": false,
+      "chargeableIncome": 7740000,
+      "grossTax": 316800,
+      "rebate": 0,
+      "netTax": 316800,
+      "marginalRate": 0.07,
+      "effectiveRate": 3.23,
+      "cpfEmployeeContribution": 1960000,
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ]
+    },
+    "plan": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "deadline": "2026-12-31",
+      "daysLeft": 14,
+      "deadlinePassed": false,
+      "currentNetTax": 316800,
+      "marginalRate": 0.07,
+      "reliefRoomUnderCap": 5940000,
+      "usefulExtraRelief": 5940000,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 800000,
+          "usefulAmount": 800000,
+          "taxSaved": 56000,
+          "taxSavedPer1000": 70,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 1530000,
+          "usefulAmount": 1530000,
+          "taxSaved": 107100,
+          "taxSavedPer1000": 70,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {
+          "cpf_self": 800000,
+          "srs": 1530000
+        },
+        "totalContribution": 2330000,
+        "netTaxAfter": 153700,
+        "taxSaved": 163100,
+        "cashLockedAfterTaxSaving": 2166900
+      },
+      "bracketSweetSpots": [],
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  },
+  {
+    "name": "ordinary-singapore-employee",
+    "profile": {
+      "ya": 2026,
+      "age": 30,
+      "residency": "citizen_or_spr",
+      "hasDisability": false,
+      "monthlySalary": 6000,
+      "monthsEmployed": 12,
+      "annualBonus": 0.0,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 0.0,
+      "cpfEmployeeOverride": null,
+      "spouseSupported": false,
+      "spouseHasDisability": false,
+      "spouseIncome": 0.0,
+      "children": 0,
+      "childrenWithDisability": 0,
+      "lifeInsurancePremiums": 0.0,
+      "cpfCashTopupSelf": 0.0,
+      "cpfCashTopupFamily": 0.0,
+      "srsContribution": 0.0,
+      "saRaTopupHeadroom": null,
+      "familyTopupEligible": false,
+      "parents": []
+    },
+    "result": {
+      "ya": 2026,
+      "rulesStatus": "verified",
+      "employmentIncome": 7200000,
+      "netEmploymentIncome": 7200000,
+      "totalIncome": 7200000,
+      "donationDeduction": 0,
+      "assessableIncome": 7200000,
+      "reliefs": {
+        "earnedIncomeRelief": 100000,
+        "cpfRelief": 1440000
+      },
+      "reliefsClaimed": 1540000,
+      "reliefsAllowed": 1540000,
+      "reliefCapApplied": false,
+      "chargeableIncome": 5660000,
+      "grossTax": 171200,
+      "rebate": 0,
+      "netTax": 171200,
+      "marginalRate": 0.07,
+      "effectiveRate": 2.38,
+      "cpfEmployeeContribution": 1440000,
+      "warnings": []
+    },
+    "plan": {
+      "ya": 2026,
+      "rulesStatus": "verified",
+      "deadline": "2025-12-31",
+      "daysLeft": -351,
+      "deadlinePassed": true,
+      "currentNetTax": 171200,
+      "marginalRate": 0.07,
+      "reliefRoomUnderCap": 6460000,
+      "usefulExtraRelief": 5660000,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 800000,
+          "usefulAmount": 800000,
+          "taxSaved": 56000,
+          "taxSavedPer1000": 70,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 1530000,
+          "usefulAmount": 1530000,
+          "taxSaved": 107100,
+          "taxSavedPer1000": 70,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {
+          "cpf_self": 800000,
+          "srs": 1530000
+        },
+        "totalContribution": 2330000,
+        "netTaxAfter": 31550,
+        "taxSaved": 139650,
+        "cashLockedAfterTaxSaving": 2190350
+      },
+      "bracketSweetSpots": [
+        {
+          "extraReliefNeeded": 1660000,
+          "chargeableIncomeAfter": 4000000,
+          "taxSaved": 116200
+        }
+      ],
+      "warnings": [],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  },
+  {
+    "name": "family-two-children-parent",
+    "profile": {
+      "ya": 2027,
+      "age": 38,
+      "residency": "citizen_or_spr",
+      "hasDisability": false,
+      "monthlySalary": 9500,
+      "monthsEmployed": 12,
+      "annualBonus": 19000,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 0.0,
+      "cpfEmployeeOverride": null,
+      "spouseSupported": true,
+      "spouseHasDisability": false,
+      "spouseIncome": 0.0,
+      "children": 2,
+      "childrenWithDisability": 0,
+      "lifeInsurancePremiums": 0.0,
+      "cpfCashTopupSelf": 0.0,
+      "cpfCashTopupFamily": 0.0,
+      "srsContribution": 0.0,
+      "saRaTopupHeadroom": null,
+      "familyTopupEligible": false,
+      "parents": [
+        {
+          "livingWithTaxpayer": true,
+          "disability": false
+        },
+        {
+          "livingWithTaxpayer": false,
+          "disability": false
+        }
+      ]
+    },
+    "result": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "employmentIncome": 13300000,
+      "netEmploymentIncome": 13300000,
+      "totalIncome": 13300000,
+      "donationDeduction": 0,
+      "assessableIncome": 13300000,
+      "reliefs": {
+        "earnedIncomeRelief": 100000,
+        "cpfRelief": 2040000,
+        "spouseRelief": 200000,
+        "qualifyingChildRelief": 800000,
+        "parentRelief": 1450000
+      },
+      "reliefsClaimed": 4590000,
+      "reliefsAllowed": 4590000,
+      "reliefCapApplied": false,
+      "chargeableIncome": 8710000,
+      "grossTax": 416650,
+      "rebate": 0,
+      "netTax": 416650,
+      "marginalRate": 0.115,
+      "effectiveRate": 3.13,
+      "cpfEmployeeContribution": 2040000,
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ]
+    },
+    "plan": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "deadline": "2026-12-31",
+      "daysLeft": 14,
+      "deadlinePassed": false,
+      "currentNetTax": 416650,
+      "marginalRate": 0.115,
+      "reliefRoomUnderCap": 3410000,
+      "usefulExtraRelief": 3410000,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 800000,
+          "usefulAmount": 800000,
+          "taxSaved": 87950,
+          "taxSavedPer1000": 109.94,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 1530000,
+          "usefulAmount": 1530000,
+          "taxSaved": 139050,
+          "taxSavedPer1000": 90.88,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {
+          "cpf_self": 800000,
+          "srs": 1530000
+        },
+        "totalContribution": 2330000,
+        "netTaxAfter": 221600,
+        "taxSaved": 195050,
+        "cashLockedAfterTaxSaving": 2134950
+      },
+      "bracketSweetSpots": [
+        {
+          "extraReliefNeeded": 710000,
+          "chargeableIncomeAfter": 8000000,
+          "taxSaved": 81650
+        }
+      ],
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  },
+  {
+    "name": "foreigner-srs",
+    "profile": {
+      "ya": 2027,
+      "age": 40,
+      "residency": "foreigner",
+      "hasDisability": false,
+      "monthlySalary": 11000,
+      "monthsEmployed": 12,
+      "annualBonus": 0.0,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 0.0,
+      "cpfEmployeeOverride": null,
+      "spouseSupported": false,
+      "spouseHasDisability": false,
+      "spouseIncome": 0.0,
+      "children": 0,
+      "childrenWithDisability": 0,
+      "lifeInsurancePremiums": 8000,
+      "cpfCashTopupSelf": 0.0,
+      "cpfCashTopupFamily": 0.0,
+      "srsContribution": 35700,
+      "saRaTopupHeadroom": null,
+      "familyTopupEligible": false,
+      "parents": []
+    },
+    "result": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "employmentIncome": 13200000,
+      "netEmploymentIncome": 13200000,
+      "totalIncome": 13200000,
+      "donationDeduction": 0,
+      "assessableIncome": 13200000,
+      "reliefs": {
+        "earnedIncomeRelief": 100000,
+        "cpfRelief": 0,
+        "lifeInsuranceRelief": 500000,
+        "srsRelief": 3570000
+      },
+      "reliefsClaimed": 4170000,
+      "reliefsAllowed": 4170000,
+      "reliefCapApplied": false,
+      "chargeableIncome": 9030000,
+      "grossTax": 453450,
+      "rebate": 0,
+      "netTax": 453450,
+      "marginalRate": 0.115,
+      "effectiveRate": 3.44,
+      "cpfEmployeeContribution": 0,
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ]
+    },
+    "plan": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "deadline": "2026-12-31",
+      "daysLeft": 14,
+      "deadlinePassed": false,
+      "currentNetTax": 453450,
+      "marginalRate": 0.115,
+      "reliefRoomUnderCap": 3830000,
+      "usefulExtraRelief": 3830000,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 800000,
+          "usefulAmount": 800000,
+          "taxSaved": 92000,
+          "taxSavedPer1000": 115,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {
+          "cpf_self": 800000
+        },
+        "totalContribution": 800000,
+        "netTaxAfter": 361450,
+        "taxSaved": 92000,
+        "cashLockedAfterTaxSaving": 708000
+      },
+      "bracketSweetSpots": [],
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  },
+  {
+    "name": "high-income-relief-cap",
+    "profile": {
+      "ya": 2027,
+      "age": 40,
+      "residency": "citizen_or_spr",
+      "hasDisability": false,
+      "monthlySalary": 15000,
+      "monthsEmployed": 12,
+      "annualBonus": 6000,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 0.0,
+      "cpfEmployeeOverride": null,
+      "spouseSupported": true,
+      "spouseHasDisability": true,
+      "spouseIncome": 0.0,
+      "children": 3,
+      "childrenWithDisability": 3,
+      "lifeInsurancePremiums": 0.0,
+      "cpfCashTopupSelf": 8000,
+      "cpfCashTopupFamily": 8000,
+      "srsContribution": 15300,
+      "saRaTopupHeadroom": null,
+      "familyTopupEligible": true,
+      "parents": []
+    },
+    "result": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "employmentIncome": 18600000,
+      "netEmploymentIncome": 18600000,
+      "totalIncome": 18600000,
+      "donationDeduction": 0,
+      "assessableIncome": 18600000,
+      "reliefs": {
+        "earnedIncomeRelief": 100000,
+        "cpfRelief": 2040000,
+        "spouseRelief": 550000,
+        "qualifyingChildRelief": 2250000,
+        "cpfCashTopUpRelief": 1600000,
+        "srsRelief": 1530000
+      },
+      "reliefsClaimed": 8070000,
+      "reliefsAllowed": 8000000,
+      "reliefCapApplied": true,
+      "chargeableIncome": 10600000,
+      "grossTax": 634000,
+      "rebate": 0,
+      "netTax": 634000,
+      "marginalRate": 0.115,
+      "effectiveRate": 3.41,
+      "cpfEmployeeContribution": 2040000,
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        },
+        {
+          "code": "RELIEF_CAP_APPLIED",
+          "message": "Reliefs of $80,700 exceed the $80,000 cap; the excess is lost."
+        }
+      ]
+    },
+    "plan": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "deadline": "2026-12-31",
+      "daysLeft": 14,
+      "deadlinePassed": false,
+      "currentNetTax": 634000,
+      "marginalRate": 0.115,
+      "reliefRoomUnderCap": 0,
+      "usefulExtraRelief": 0,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {},
+        "totalContribution": 0,
+        "netTaxAfter": 634000,
+        "taxSaved": 0,
+        "cashLockedAfterTaxSaving": 0
+      },
+      "bracketSweetSpots": [],
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        },
+        {
+          "code": "RELIEF_CAP_APPLIED",
+          "message": "Reliefs of $80,700 exceed the $80,000 cap; the excess is lost."
+        }
+      ],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  },
+  {
+    "name": "bonus-cpf-ceiling",
+    "profile": {
+      "ya": 2027,
+      "age": 30,
+      "residency": "citizen_or_spr",
+      "hasDisability": false,
+      "monthlySalary": 12000,
+      "monthsEmployed": 12,
+      "annualBonus": 30000,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 0.0,
+      "cpfEmployeeOverride": null,
+      "spouseSupported": false,
+      "spouseHasDisability": false,
+      "spouseIncome": 0.0,
+      "children": 0,
+      "childrenWithDisability": 0,
+      "lifeInsurancePremiums": 0.0,
+      "cpfCashTopupSelf": 0.0,
+      "cpfCashTopupFamily": 0.0,
+      "srsContribution": 0.0,
+      "saRaTopupHeadroom": null,
+      "familyTopupEligible": false,
+      "parents": []
+    },
+    "result": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "employmentIncome": 17400000,
+      "netEmploymentIncome": 17400000,
+      "totalIncome": 17400000,
+      "donationDeduction": 0,
+      "assessableIncome": 17400000,
+      "reliefs": {
+        "earnedIncomeRelief": 100000,
+        "cpfRelief": 2040000
+      },
+      "reliefsClaimed": 2140000,
+      "reliefsAllowed": 2140000,
+      "reliefCapApplied": false,
+      "chargeableIncome": 15260000,
+      "grossTax": 1284000,
+      "rebate": 0,
+      "netTax": 1284000,
+      "marginalRate": 0.15,
+      "effectiveRate": 7.38,
+      "cpfEmployeeContribution": 2040000,
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ]
+    },
+    "plan": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "deadline": "2026-12-31",
+      "daysLeft": 14,
+      "deadlinePassed": false,
+      "currentNetTax": 1284000,
+      "marginalRate": 0.15,
+      "reliefRoomUnderCap": 5860000,
+      "usefulExtraRelief": 5860000,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 800000,
+          "usefulAmount": 800000,
+          "taxSaved": 120000,
+          "taxSavedPer1000": 150,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 1530000,
+          "usefulAmount": 1530000,
+          "taxSaved": 229500,
+          "taxSavedPer1000": 150,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {
+          "cpf_self": 800000,
+          "srs": 1530000
+        },
+        "totalContribution": 2330000,
+        "netTaxAfter": 934500,
+        "taxSaved": 349500,
+        "cashLockedAfterTaxSaving": 1980500
+      },
+      "bracketSweetSpots": [],
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  },
+  {
+    "name": "age-58-override",
+    "profile": {
+      "ya": 2026,
+      "age": 58,
+      "residency": "citizen_or_spr",
+      "hasDisability": false,
+      "monthlySalary": 6000,
+      "monthsEmployed": 12,
+      "annualBonus": 0.0,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 0.0,
+      "cpfEmployeeOverride": 12000,
+      "spouseSupported": false,
+      "spouseHasDisability": false,
+      "spouseIncome": 0.0,
+      "children": 0,
+      "childrenWithDisability": 0,
+      "lifeInsurancePremiums": 0.0,
+      "cpfCashTopupSelf": 0.0,
+      "cpfCashTopupFamily": 0.0,
+      "srsContribution": 0.0,
+      "saRaTopupHeadroom": null,
+      "familyTopupEligible": false,
+      "parents": []
+    },
+    "result": {
+      "ya": 2026,
+      "rulesStatus": "verified",
+      "employmentIncome": 7200000,
+      "netEmploymentIncome": 7200000,
+      "totalIncome": 7200000,
+      "donationDeduction": 0,
+      "assessableIncome": 7200000,
+      "reliefs": {
+        "earnedIncomeRelief": 600000,
+        "cpfRelief": 1200000
+      },
+      "reliefsClaimed": 1800000,
+      "reliefsAllowed": 1800000,
+      "reliefCapApplied": false,
+      "chargeableIncome": 5400000,
+      "grossTax": 153000,
+      "rebate": 0,
+      "netTax": 153000,
+      "marginalRate": 0.07,
+      "effectiveRate": 2.13,
+      "cpfEmployeeContribution": 1200000,
+      "warnings": [
+        {
+          "code": "CPF_OVERRIDE",
+          "message": "Employee CPF was supplied by the caller, not computed."
+        }
+      ]
+    },
+    "plan": {
+      "ya": 2026,
+      "rulesStatus": "verified",
+      "deadline": "2025-12-31",
+      "daysLeft": -351,
+      "deadlinePassed": true,
+      "currentNetTax": 153000,
+      "marginalRate": 0.07,
+      "reliefRoomUnderCap": 6200000,
+      "usefulExtraRelief": 5400000,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 800000,
+          "usefulAmount": 800000,
+          "taxSaved": 56000,
+          "taxSavedPer1000": 70,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 1530000,
+          "usefulAmount": 1530000,
+          "taxSaved": 102550,
+          "taxSavedPer1000": 67.03,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {
+          "cpf_self": 800000,
+          "srs": 1530000
+        },
+        "totalContribution": 2330000,
+        "netTaxAfter": 22450,
+        "taxSaved": 130550,
+        "cashLockedAfterTaxSaving": 2199450
+      },
+      "bracketSweetSpots": [
+        {
+          "extraReliefNeeded": 1400000,
+          "chargeableIncomeAfter": 4000000,
+          "taxSaved": 98000
+        }
+      ],
+      "warnings": [
+        {
+          "code": "CPF_OVERRIDE",
+          "message": "Employee CPF was supplied by the caller, not computed."
+        }
+      ],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  },
+  {
+    "name": "near-bracket-edge",
+    "profile": {
+      "ya": 2027,
+      "age": 35,
+      "residency": "citizen_or_spr",
+      "hasDisability": false,
+      "monthlySalary": 7500,
+      "monthsEmployed": 12,
+      "annualBonus": 18000,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 0.0,
+      "cpfEmployeeOverride": null,
+      "spouseSupported": false,
+      "spouseHasDisability": false,
+      "spouseIncome": 0.0,
+      "children": 0,
+      "childrenWithDisability": 0,
+      "lifeInsurancePremiums": 0.0,
+      "cpfCashTopupSelf": 0.0,
+      "cpfCashTopupFamily": 0.0,
+      "srsContribution": 0.0,
+      "saRaTopupHeadroom": null,
+      "familyTopupEligible": false,
+      "parents": []
+    },
+    "result": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "employmentIncome": 10800000,
+      "netEmploymentIncome": 10800000,
+      "totalIncome": 10800000,
+      "donationDeduction": 0,
+      "assessableIncome": 10800000,
+      "reliefs": {
+        "earnedIncomeRelief": 100000,
+        "cpfRelief": 2040000
+      },
+      "reliefsClaimed": 2140000,
+      "reliefsAllowed": 2140000,
+      "reliefCapApplied": false,
+      "chargeableIncome": 8660000,
+      "grossTax": 410900,
+      "rebate": 0,
+      "netTax": 410900,
+      "marginalRate": 0.115,
+      "effectiveRate": 3.8,
+      "cpfEmployeeContribution": 2040000,
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ]
+    },
+    "plan": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "deadline": "2026-12-31",
+      "daysLeft": 14,
+      "deadlinePassed": false,
+      "currentNetTax": 410900,
+      "marginalRate": 0.115,
+      "reliefRoomUnderCap": 5860000,
+      "usefulExtraRelief": 5860000,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 800000,
+          "usefulAmount": 800000,
+          "taxSaved": 85700,
+          "taxSavedPer1000": 107.12,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 1530000,
+          "usefulAmount": 1530000,
+          "taxSaved": 136800,
+          "taxSavedPer1000": 89.41,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {
+          "cpf_self": 800000,
+          "srs": 1530000
+        },
+        "totalContribution": 2330000,
+        "netTaxAfter": 218100,
+        "taxSaved": 192800,
+        "cashLockedAfterTaxSaving": 2137200
+      },
+      "bracketSweetSpots": [
+        {
+          "extraReliefNeeded": 660000,
+          "chargeableIncomeAfter": 8000000,
+          "taxSaved": 75900
+        }
+      ],
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  },
+  {
+    "name": "zero-income",
+    "profile": {
+      "ya": 2027,
+      "age": 30,
+      "residency": "citizen_or_spr",
+      "hasDisability": false,
+      "monthlySalary": 0.0,
+      "monthsEmployed": 12,
+      "annualBonus": 0.0,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 0.0,
+      "cpfEmployeeOverride": null,
+      "spouseSupported": false,
+      "spouseHasDisability": false,
+      "spouseIncome": 0.0,
+      "children": 0,
+      "childrenWithDisability": 0,
+      "lifeInsurancePremiums": 0.0,
+      "cpfCashTopupSelf": 0.0,
+      "cpfCashTopupFamily": 0.0,
+      "srsContribution": 0.0,
+      "saRaTopupHeadroom": null,
+      "familyTopupEligible": false,
+      "parents": []
+    },
+    "result": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "employmentIncome": 0,
+      "netEmploymentIncome": 0,
+      "totalIncome": 0,
+      "donationDeduction": 0,
+      "assessableIncome": 0,
+      "reliefs": {
+        "earnedIncomeRelief": 0,
+        "cpfRelief": 0
+      },
+      "reliefsClaimed": 0,
+      "reliefsAllowed": 0,
+      "reliefCapApplied": false,
+      "chargeableIncome": 0,
+      "grossTax": 0,
+      "rebate": 0,
+      "netTax": 0,
+      "marginalRate": 0,
+      "effectiveRate": 0,
+      "cpfEmployeeContribution": 0,
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ]
+    },
+    "plan": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "deadline": "2026-12-31",
+      "daysLeft": 14,
+      "deadlinePassed": false,
+      "currentNetTax": 0,
+      "marginalRate": 0,
+      "reliefRoomUnderCap": 8000000,
+      "usefulExtraRelief": 0,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 800000,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 1530000,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {},
+        "totalContribution": 0,
+        "netTaxAfter": 0,
+        "taxSaved": 0,
+        "cashLockedAfterTaxSaving": 0
+      },
+      "bracketSweetSpots": [],
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  },
+  {
+    "name": "donations",
+    "profile": {
+      "ya": 2027,
+      "age": 30,
+      "residency": "citizen_or_spr",
+      "hasDisability": false,
+      "monthlySalary": 9000,
+      "monthsEmployed": 12,
+      "annualBonus": 0.0,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 1000,
+      "cpfEmployeeOverride": null,
+      "spouseSupported": false,
+      "spouseHasDisability": false,
+      "spouseIncome": 0.0,
+      "children": 0,
+      "childrenWithDisability": 0,
+      "lifeInsurancePremiums": 0.0,
+      "cpfCashTopupSelf": 0.0,
+      "cpfCashTopupFamily": 0.0,
+      "srsContribution": 0.0,
+      "saRaTopupHeadroom": null,
+      "familyTopupEligible": false,
+      "parents": []
+    },
+    "result": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "employmentIncome": 10800000,
+      "netEmploymentIncome": 10800000,
+      "totalIncome": 10800000,
+      "donationDeduction": 250000,
+      "assessableIncome": 10550000,
+      "reliefs": {
+        "earnedIncomeRelief": 100000,
+        "cpfRelief": 1920000
+      },
+      "reliefsClaimed": 2020000,
+      "reliefsAllowed": 2020000,
+      "reliefCapApplied": false,
+      "chargeableIncome": 8530000,
+      "grossTax": 395950,
+      "rebate": 0,
+      "netTax": 395950,
+      "marginalRate": 0.115,
+      "effectiveRate": 3.67,
+      "cpfEmployeeContribution": 1920000,
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ]
+    },
+    "plan": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "deadline": "2026-12-31",
+      "daysLeft": 14,
+      "deadlinePassed": false,
+      "currentNetTax": 395950,
+      "marginalRate": 0.115,
+      "reliefRoomUnderCap": 5980000,
+      "usefulExtraRelief": 5980000,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 800000,
+          "usefulAmount": 800000,
+          "taxSaved": 79850,
+          "taxSavedPer1000": 99.81,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 1530000,
+          "usefulAmount": 1530000,
+          "taxSaved": 130950,
+          "taxSavedPer1000": 85.59,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {
+          "cpf_self": 800000,
+          "srs": 1530000
+        },
+        "totalContribution": 2330000,
+        "netTaxAfter": 209000,
+        "taxSaved": 186950,
+        "cashLockedAfterTaxSaving": 2143050
+      },
+      "bracketSweetSpots": [
+        {
+          "extraReliefNeeded": 530000,
+          "chargeableIncomeAfter": 8000000,
+          "taxSaved": 60950
+        }
+      ],
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  },
+  {
+    "name": "family-topup-headroom",
+    "profile": {
+      "ya": 2027,
+      "age": 35,
+      "residency": "citizen_or_spr",
+      "hasDisability": false,
+      "monthlySalary": 7000,
+      "monthsEmployed": 12,
+      "annualBonus": 14000,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 0.0,
+      "cpfEmployeeOverride": null,
+      "spouseSupported": false,
+      "spouseHasDisability": false,
+      "spouseIncome": 0.0,
+      "children": 0,
+      "childrenWithDisability": 0,
+      "lifeInsurancePremiums": 0.0,
+      "cpfCashTopupSelf": 0.0,
+      "cpfCashTopupFamily": 0.0,
+      "srsContribution": 0.0,
+      "saRaTopupHeadroom": 2000,
+      "familyTopupEligible": true,
+      "parents": []
+    },
+    "result": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "employmentIncome": 9800000,
+      "netEmploymentIncome": 9800000,
+      "totalIncome": 9800000,
+      "donationDeduction": 0,
+      "assessableIncome": 9800000,
+      "reliefs": {
+        "earnedIncomeRelief": 100000,
+        "cpfRelief": 1960000
+      },
+      "reliefsClaimed": 2060000,
+      "reliefsAllowed": 2060000,
+      "reliefCapApplied": false,
+      "chargeableIncome": 7740000,
+      "grossTax": 316800,
+      "rebate": 0,
+      "netTax": 316800,
+      "marginalRate": 0.07,
+      "effectiveRate": 3.23,
+      "cpfEmployeeContribution": 1960000,
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ]
+    },
+    "plan": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "deadline": "2026-12-31",
+      "daysLeft": 14,
+      "deadlinePassed": false,
+      "currentNetTax": 316800,
+      "marginalRate": 0.07,
+      "reliefRoomUnderCap": 5940000,
+      "usefulExtraRelief": 5940000,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 200000,
+          "usefulAmount": 200000,
+          "taxSaved": 14000,
+          "taxSavedPer1000": 70,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 1530000,
+          "usefulAmount": 1530000,
+          "taxSaved": 107100,
+          "taxSavedPer1000": 70,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 800000,
+          "usefulAmount": 800000,
+          "taxSaved": 56000,
+          "taxSavedPer1000": 70,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {
+          "cpf_self": 200000,
+          "srs": 1530000,
+          "cpf_family": 800000
+        },
+        "totalContribution": 2530000,
+        "netTaxAfter": 139700,
+        "taxSaved": 177100,
+        "cashLockedAfterTaxSaving": 2352900
+      },
+      "bracketSweetSpots": [],
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        }
+      ],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  },
+  {
+    "name": "disability-age-62",
+    "profile": {
+      "ya": 2027,
+      "age": 62,
+      "residency": "citizen_or_spr",
+      "hasDisability": true,
+      "monthlySalary": 9000,
+      "monthsEmployed": 12,
+      "annualBonus": 0.0,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 0.0,
+      "cpfEmployeeOverride": 0,
+      "spouseSupported": false,
+      "spouseHasDisability": false,
+      "spouseIncome": 0.0,
+      "children": 0,
+      "childrenWithDisability": 0,
+      "lifeInsurancePremiums": 0.0,
+      "cpfCashTopupSelf": 0.0,
+      "cpfCashTopupFamily": 0.0,
+      "srsContribution": 0.0,
+      "saRaTopupHeadroom": null,
+      "familyTopupEligible": false,
+      "parents": []
+    },
+    "result": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "employmentIncome": 10800000,
+      "netEmploymentIncome": 10800000,
+      "totalIncome": 10800000,
+      "donationDeduction": 0,
+      "assessableIncome": 10800000,
+      "reliefs": {
+        "earnedIncomeRelief": 1200000,
+        "cpfRelief": 0
+      },
+      "reliefsClaimed": 1200000,
+      "reliefsAllowed": 1200000,
+      "reliefCapApplied": false,
+      "chargeableIncome": 9600000,
+      "grossTax": 519000,
+      "rebate": 0,
+      "netTax": 519000,
+      "marginalRate": 0.115,
+      "effectiveRate": 4.81,
+      "cpfEmployeeContribution": 0,
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        },
+        {
+          "code": "CPF_OVERRIDE",
+          "message": "Employee CPF was supplied by the caller, not computed."
+        }
+      ]
+    },
+    "plan": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "deadline": "2026-12-31",
+      "daysLeft": 14,
+      "deadlinePassed": false,
+      "currentNetTax": 519000,
+      "marginalRate": 0.115,
+      "reliefRoomUnderCap": 6800000,
+      "usefulExtraRelief": 6800000,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 800000,
+          "usefulAmount": 800000,
+          "taxSaved": 92000,
+          "taxSavedPer1000": 115,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 1530000,
+          "usefulAmount": 1530000,
+          "taxSaved": 175950,
+          "taxSavedPer1000": 115,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {
+          "cpf_self": 800000,
+          "srs": 1530000
+        },
+        "totalContribution": 2330000,
+        "netTaxAfter": 283900,
+        "taxSaved": 235100,
+        "cashLockedAfterTaxSaving": 2094900
+      },
+      "bracketSweetSpots": [
+        {
+          "extraReliefNeeded": 1600000,
+          "chargeableIncomeAfter": 8000000,
+          "taxSaved": 184000
+        }
+      ],
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        },
+        {
+          "code": "CPF_OVERRIDE",
+          "message": "Employee CPF was supplied by the caller, not computed."
+        }
+      ],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  },
+  {
+    "name": "spouse-income-over-limit",
+    "profile": {
+      "ya": 2027,
+      "age": 45,
+      "residency": "citizen_or_spr",
+      "hasDisability": false,
+      "monthlySalary": 10000,
+      "monthsEmployed": 12,
+      "annualBonus": 0.0,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 0.0,
+      "cpfEmployeeOverride": null,
+      "spouseSupported": true,
+      "spouseHasDisability": false,
+      "spouseIncome": 9000,
+      "children": 0,
+      "childrenWithDisability": 0,
+      "lifeInsurancePremiums": 0.0,
+      "cpfCashTopupSelf": 0.0,
+      "cpfCashTopupFamily": 0.0,
+      "srsContribution": 0.0,
+      "saRaTopupHeadroom": null,
+      "familyTopupEligible": false,
+      "parents": []
+    },
+    "result": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "employmentIncome": 12000000,
+      "netEmploymentIncome": 12000000,
+      "totalIncome": 12000000,
+      "donationDeduction": 0,
+      "assessableIncome": 12000000,
+      "reliefs": {
+        "earnedIncomeRelief": 100000,
+        "cpfRelief": 1920000
+      },
+      "reliefsClaimed": 2020000,
+      "reliefsAllowed": 2020000,
+      "reliefCapApplied": false,
+      "chargeableIncome": 9980000,
+      "grossTax": 562700,
+      "rebate": 0,
+      "netTax": 562700,
+      "marginalRate": 0.115,
+      "effectiveRate": 4.69,
+      "cpfEmployeeContribution": 1920000,
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        },
+        {
+          "code": "SPOUSE_INCOME_TOO_HIGH",
+          "message": "Spouse income is above the Spouse Relief limit."
+        }
+      ]
+    },
+    "plan": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "deadline": "2026-12-31",
+      "daysLeft": 14,
+      "deadlinePassed": false,
+      "currentNetTax": 562700,
+      "marginalRate": 0.115,
+      "reliefRoomUnderCap": 5980000,
+      "usefulExtraRelief": 5980000,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 800000,
+          "usefulAmount": 800000,
+          "taxSaved": 92000,
+          "taxSavedPer1000": 115,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 1530000,
+          "usefulAmount": 1530000,
+          "taxSaved": 175950,
+          "taxSavedPer1000": 115,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {
+          "cpf_self": 800000,
+          "srs": 1530000
+        },
+        "totalContribution": 2330000,
+        "netTaxAfter": 310500,
+        "taxSaved": 252200,
+        "cashLockedAfterTaxSaving": 2077800
+      },
+      "bracketSweetSpots": [
+        {
+          "extraReliefNeeded": 1980000,
+          "chargeableIncomeAfter": 8000000,
+          "taxSaved": 227700
+        }
+      ],
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        },
+        {
+          "code": "SPOUSE_INCOME_TOO_HIGH",
+          "message": "Spouse income is above the Spouse Relief limit."
+        }
+      ],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  }
+]
