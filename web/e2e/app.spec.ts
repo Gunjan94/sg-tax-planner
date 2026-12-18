@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 
 const outputDir = process.env.SG_TAX_SCREENSHOTS ?? "test-results";
 
@@ -29,7 +30,7 @@ test("downloads a standalone report and reusable inputs", async ({ page }) => {
   await page.getByRole("button", { name: "Download report" }).first().click();
   const report = await reportDownload;
   expect(report.suggestedFilename()).toBe("sg-tax-plan-ya2027.html");
-  const reportPath = `${outputDir}/sg-tax-plan-ya2027.html`;
+  const reportPath = resolve(outputDir, "sg-tax-plan-ya2027.html");
   await report.saveAs(reportPath);
   const html = await readFile(reportPath, "utf-8");
   expect(html).toContain("Estimated tax payable");
