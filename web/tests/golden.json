@@ -439,10 +439,10 @@
       "options": [
         {
           "action": "cpf_self",
-          "room": 800000,
-          "usefulAmount": 800000,
-          "taxSaved": 92000,
-          "taxSavedPer1000": 115,
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
           "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
         },
         {
@@ -468,13 +468,11 @@
           "srs",
           "cpf_family"
         ],
-        "amounts": {
-          "cpf_self": 800000
-        },
-        "totalContribution": 800000,
-        "netTaxAfter": 361450,
-        "taxSaved": 92000,
-        "cashLockedAfterTaxSaving": 708000
+        "amounts": {},
+        "totalContribution": 0,
+        "netTaxAfter": 453450,
+        "taxSaved": 0,
+        "cashLockedAfterTaxSaving": 0
       },
       "bracketSweetSpots": [],
       "warnings": [
@@ -1596,6 +1594,146 @@
         {
           "code": "SPOUSE_INCOME_TOO_HIGH",
           "message": "Spouse income is above the Spouse Relief limit."
+        }
+      ],
+      "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."
+    }
+  },
+  {
+    "name": "foreigner-own-cpf-topup",
+    "profile": {
+      "ya": 2027,
+      "age": 35,
+      "residency": "foreigner",
+      "hasDisability": false,
+      "monthlySalary": 9000,
+      "monthsEmployed": 12,
+      "annualBonus": 0.0,
+      "otherEmploymentIncome": 0.0,
+      "employmentExpenses": 0.0,
+      "otherIncome": 0.0,
+      "donationsMade": 0.0,
+      "cpfEmployeeOverride": 5000,
+      "spouseSupported": false,
+      "spouseHasDisability": false,
+      "spouseIncome": 0.0,
+      "children": 0,
+      "childrenWithDisability": 0,
+      "lifeInsurancePremiums": 0.0,
+      "cpfCashTopupSelf": 8000,
+      "cpfCashTopupFamily": 8000,
+      "srsContribution": 0.0,
+      "saRaTopupHeadroom": null,
+      "familyTopupEligible": true,
+      "parents": []
+    },
+    "result": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "employmentIncome": 10800000,
+      "netEmploymentIncome": 10800000,
+      "totalIncome": 10800000,
+      "donationDeduction": 0,
+      "assessableIncome": 10800000,
+      "reliefs": {
+        "earnedIncomeRelief": 100000,
+        "cpfRelief": 0,
+        "cpfCashTopUpRelief": 800000
+      },
+      "reliefsClaimed": 900000,
+      "reliefsAllowed": 900000,
+      "reliefCapApplied": false,
+      "chargeableIncome": 9900000,
+      "grossTax": 553500,
+      "rebate": 0,
+      "netTax": 553500,
+      "marginalRate": 0.115,
+      "effectiveRate": 5.13,
+      "cpfEmployeeContribution": 0,
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        },
+        {
+          "code": "CPF_NOT_APPLICABLE",
+          "message": "Foreigners cannot contribute to CPF, so the employee CPF amount is ignored."
+        },
+        {
+          "code": "OWN_CPF_TOPUP_NOT_ALLOWED",
+          "message": "Foreigners cannot contribute to their own CPF account, so this top-up is ignored. A top-up to an eligible family member's CPF account can still qualify."
+        }
+      ]
+    },
+    "plan": {
+      "ya": 2027,
+      "rulesStatus": "provisional",
+      "deadline": "2026-12-31",
+      "daysLeft": 14,
+      "deadlinePassed": false,
+      "currentNetTax": 553500,
+      "marginalRate": 0.115,
+      "reliefRoomUnderCap": 7100000,
+      "usefulExtraRelief": 7100000,
+      "options": [
+        {
+          "action": "cpf_self",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to your own CPF Special or Retirement Account. Relief is capped at $8,000 and by the room left under the Full Retirement Sum. CPF must receive it by 31 December."
+        },
+        {
+          "action": "srs",
+          "room": 3570000,
+          "usefulAmount": 3570000,
+          "taxSaved": 335400,
+          "taxSavedPer1000": 93.95,
+          "note": "Supplementary Retirement Scheme contribution, in cash, by 31 December or your SRS operator's cut-off. The money is locked until retirement; only 50% of withdrawals are taxable then. No refund once contributed."
+        },
+        {
+          "action": "cpf_family",
+          "room": 0,
+          "usefulAmount": 0,
+          "taxSaved": 0,
+          "taxSavedPer1000": 0,
+          "note": "Cash top-up to a spouse, parent, grandparent or sibling's CPF account. The recipient's annual income must not exceed $8,000 (spouse and siblings). Capped at $8,000."
+        }
+      ],
+      "combined": {
+        "preferenceOrder": [
+          "cpf_self",
+          "srs",
+          "cpf_family"
+        ],
+        "amounts": {
+          "srs": 3570000
+        },
+        "totalContribution": 3570000,
+        "netTaxAfter": 218100,
+        "taxSaved": 335400,
+        "cashLockedAfterTaxSaving": 3234600
+      },
+      "bracketSweetSpots": [
+        {
+          "extraReliefNeeded": 1900000,
+          "chargeableIncomeAfter": 8000000,
+          "taxSaved": 218500
+        }
+      ],
+      "warnings": [
+        {
+          "code": "PROVISIONAL_RULES",
+          "message": "IRAS had not published the YA 2027 calculator or a YA 2027 rebate when this file was written. Rates and relief amounts are carried over from YA 2026 and no personal income tax rebate is assumed. CPF rates for income year 2026 are verified from the CPF Board table."
+        },
+        {
+          "code": "CPF_NOT_APPLICABLE",
+          "message": "Foreigners cannot contribute to CPF, so the employee CPF amount is ignored."
+        },
+        {
+          "code": "OWN_CPF_TOPUP_NOT_ALLOWED",
+          "message": "Foreigners cannot contribute to their own CPF account, so this top-up is ignored. A top-up to an eligible family member's CPF account can still qualify."
         }
       ],
       "disclaimer": "Estimate for planning. Not tax or financial advice. Confirm with IRAS and your SRS or CPF provider."

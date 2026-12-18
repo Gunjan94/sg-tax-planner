@@ -516,18 +516,26 @@ export default function App() {
             </Section>
 
             <Section title="CPF, SRS and other reliefs" description="Amounts already paid in the income year.">
+              {profile.residency === "foreigner" && (
+                <p className="inline-note">
+                  Foreigners cannot contribute to their own CPF account. Employee CPF is set to $0. A cash top-up to
+                  an eligible family member's CPF account can still qualify for relief.
+                </p>
+              )}
               <div className="field-grid two">
-                <MoneyField
-                  label="Own CPF cash top-up"
-                  value={profile.cpfCashTopupSelf}
-                  onChange={(value) => update("cpfCashTopupSelf", value)}
-                  hint="Up to $8,000 relief, subject to FRS headroom."
-                />
+                {profile.residency !== "foreigner" && (
+                  <MoneyField
+                    label="Own CPF cash top-up"
+                    value={profile.cpfCashTopupSelf}
+                    onChange={(value) => update("cpfCashTopupSelf", value)}
+                    hint="Up to $8,000 relief, subject to FRS headroom."
+                  />
+                )}
                 <MoneyField
                   label="SRS contribution"
                   value={profile.srsContribution}
                   onChange={(value) => update("srsContribution", value)}
-                  hint="Cash contribution made by 31 December."
+                  hint={profile.residency === "foreigner" ? "Foreigner cap: $35,700 a year." : "Cash contribution made by 31 December."}
                 />
                 <MoneyField
                   label="Family CPF cash top-up"
@@ -548,6 +556,7 @@ export default function App() {
                   hint="For a spouse or sibling, annual income must not exceed $8,000."
                 />
               )}
+              {profile.residency !== "foreigner" && (
               <details className="more-fields">
                 <summary>Advanced CPF settings</summary>
                 <div className="details-content">
@@ -586,6 +595,7 @@ export default function App() {
                   )}
                 </div>
               </details>
+              )}
             </Section>
 
             <div className="calculate-bar">

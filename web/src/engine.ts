@@ -266,8 +266,8 @@ function validate(profile: ProfileInput): void {
 }
 
 function employeeCpf(profile: ProfileInput, rules: Rules): number {
-  if (profile.cpfEmployeeOverride !== null) return money(profile.cpfEmployeeOverride);
   if (profile.residency === "foreigner") return 0;
+  if (profile.cpfEmployeeOverride !== null) return money(profile.cpfEmployeeOverride);
 
   const { cpf } = rules;
   if (profile.monthlySalary > 0 && profile.monthlySalary <= 750) {
@@ -344,7 +344,14 @@ export function calculate(profile: ProfileInput): TaxResult {
 
   const cpfContribution = employeeCpf(profile, rules);
   if (profile.cpfEmployeeOverride !== null) {
-    warnings.push({ code: "CPF_OVERRIDE", message: "Employee CPF was supplied by the caller, not computed." });
+    if (profile.residency === "foreigner") {
+      warnings.push({
+        code: "CPF_NOT_APPLICABLE",
+        message: "Foreigners cannot contribute to CPF, so the employee CPF amount is ignored.",
+      });
+    } else {
+      warnings.push({ code: "CPF_OVERRIDE", message: "Employee CPF was supplied by the caller, not computed." });
+    }
   }
 
   const reliefs: Record<string, number> = {};
@@ -383,7 +390,10 @@ export function calculate(profile: ProfileInput): TaxResult {
   if (life) reliefs.lifeInsuranceRelief = life;
 
   const topupRules = rules.cpf_cash_top_up;
-  const selfTopup = Math.min(money(profile.cpfCashTopupSelf), money(topupRules.self_cap));
+  const selfTopup =
+    profile.residency === "foreigner"
+      ? 0
+      : Math.min(money(profile.cpfCashTopupSelf), money(topupRules.self_cap));
   let familyTopup = 0;
   if (profile.cpfCashTopupFamily) {
     if (profile.familyTopupEligible) {
@@ -397,10 +407,18 @@ export function calculate(profile: ProfileInput): TaxResult {
   }
   if (selfTopup + familyTopup) reliefs.cpfCashTopUpRelief = selfTopup + familyTopup;
   if (profile.cpfCashTopupSelf > fromCents(selfTopup)) {
-    warnings.push({
-      code: "SELF_TOPUP_CAPPED",
-      message: `Self top-up relief is capped at $${topupRules.self_cap.toLocaleString("en-SG")}.`,
-    });
+    if (profile.residency === "foreigner") {
+      warnings.push({
+        code: "OWN_CPF_TOPUP_NOT_ALLOWED",
+        message:
+          "Foreigners cannot contribute to their own CPF account, so this top-up is ignored. A top-up to an eligible family member's CPF account can still qualify.",
+      });
+    } else {
+      warnings.push({
+        code: "SELF_TOPUP_CAPPED",
+        message: `Self top-up relief is capped at $${topupRules.self_cap.toLocaleString("en-SG")}.`,
+      });
+    }
   }
 
   const srsCap = money(
@@ -451,7 +469,7 @@ export function calculate(profile: ProfileInput): TaxResult {
     rebate,
     netTax: net,
     marginalRate: marginalRate(chargeable, rules),
-    effectiveRate: totalIncome > 0 ? roundHalfEven((net / totalIncome) * 10000) / 100 : 0,
+    effectiveRate: totalIncome > 0 ? roundCents((net / totalIncome) * 10000) / 100 : 0,
     cpfEmployeeContribution: cpfContribution,
     warnings,
   };
@@ -475,6 +493,7 @@ function room(profile: ProfileInput, action: string): number {
     return Math.max(0, money(cap) - money(profile.srsContribution));
   }
   if (action === "cpf_self") {
+    if (profile.residency === "foreigner") return 0;
     let roomLeft = Math.max(0, money(topup.self_cap) - money(profile.cpfCashTopupSelf));
     if (profile.saRaTopupHeadroom !== null) {
       roomLeft = Math.min(roomLeft, money(profile.saRaTopupHeadroom));

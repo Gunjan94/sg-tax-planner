@@ -21,10 +21,10 @@ from .rules import Rules
 
 
 def employee_cpf(profile: Profile, rules: Rules) -> Decimal:
-    if profile.cpf_employee_override is not None:
-        return profile.cpf_employee_override
     if profile.residency == "foreigner":
         return Decimal(0)
+    if profile.cpf_employee_override is not None:
+        return profile.cpf_employee_override
 
     cpf = rules.section("cpf")
     if profile.monthly_salary <= 750 and profile.monthly_salary > 0:

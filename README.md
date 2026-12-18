@@ -36,7 +36,7 @@ Everything runs in the browser. Use **Save inputs** to keep an editable JSON cas
 
 | Milestone | Scope | State |
 |---|---|---|
-| 1 | Deterministic engine, planner, CLI and 51 Python tests | Done |
+| 1 | Deterministic engine, planner, CLI and 53 Python tests | Done |
 | 2 | Browser app with income form, live results, report and saved inputs | Done |
 | 3 | Static hosting on a personal AWS account with CDK and CI deployment | Not started; no public deployment yet |
 | 4 | Bedrock explainer with Guardrails and a number-check | Planned |
@@ -49,6 +49,7 @@ Everything runs in the browser. Use **Save inputs** to keep an editable JSON cas
 - Life Insurance Relief, CPF Cash Top-up Relief (self and family), SRS Relief and donation deductions
 - The $80,000 overall relief cap
 - Citizen/PR versus foreigner SRS limits
+- Foreigners: no employee CPF contribution and no own CPF top-up; eligible family CPF top-ups still supported
 - CPF ordinary wage ceiling and additional wage ceiling
 - Deadline, relief room, bracket sweet spots, tax saved and cash locked away
 
@@ -58,7 +59,7 @@ The full list of gaps is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md). YA 2027 
 
 Tax is deterministic, so the calculation engine is plain code with no model in the loop. Any future AI explanation will quote the engine's result, and its figures will be checked before being returned.
 
-The browser app runs a TypeScript implementation of the engine. The Python package is the reference implementation and CLI. Both read the same versioned rule files in `src/sgtax/data/`. A golden fixture generated from the Python engine checks the browser engine for 13 cases, including CPF ceilings, family reliefs, the relief cap, foreign SRS limits and bracket-edge planning.
+The browser app runs a TypeScript implementation of the engine. The Python package is the reference implementation and CLI. Both read the same versioned rule files in `src/sgtax/data/`. A golden fixture generated from the Python engine checks the browser engine for 14 cases, including CPF ceilings, family reliefs, the relief cap, foreign SRS limits, foreigner-owned CPF top-ups and bracket-edge planning.
 
 Rules are data, not scattered constants. Each file carries its source URLs, verification date and `verified` or `provisional` status. Supporting a new Year of Assessment means adding a file and golden tests, not rewriting the UI.
 
@@ -79,7 +80,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The Playwright suite covers editing figures, downloading the report and inputs, re-importing a saved case, and the mobile layout. CI runs linting, Python tests, browser tests and the production build.
+The Playwright suite covers editing figures, downloading the report and inputs, re-importing a saved case, foreigner CPF handling, unsupported-input errors and the mobile layout. CI runs linting, Python tests, browser tests and the production build.
 
 ## CLI
 

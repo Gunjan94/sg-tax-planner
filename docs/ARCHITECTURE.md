@@ -19,7 +19,7 @@ flowchart LR
   P -->|local file| J[Saved inputs JSON]
 ```
 
-The web app imports the same rules JSON as the Python reference engine. A golden fixture generated from Python covers 13 cases and runs in CI. This gives two runtimes, not two sets of tax assumptions.
+The web app imports the same rules JSON as the Python reference engine. A golden fixture generated from Python covers 14 cases and runs in CI. This gives two runtimes, not two sets of tax assumptions.
 
 Why a static first product:
 
@@ -66,7 +66,7 @@ The explain Lambda will call the engine first, pass the result to the model as t
 
 | Milestone | Done when |
 |---|---|
-| 1. Deterministic engine | CLI reproduces IRAS rates and worked examples; 51 tests pass. Done. |
+| 1. Deterministic engine | CLI reproduces IRAS rates and worked examples; 53 tests pass. Done. |
 | 2. Web product | Form, live results, year-end plan, report and input import work in a browser; Playwright tests pass. Done. |
 | 3. Static AWS hosting | `cdk deploy` creates S3 and CloudFront in a personal account. The public URL returns HTTP 200. `cdk destroy` leaves nothing behind. No Amazon credentials or Amazon account are used. |
 | 4. Explainer | Replies pass a test set where figures must match the engine. Guardrail blocks investment-product advice. A failed number-check falls back to a template. |

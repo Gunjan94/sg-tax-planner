@@ -72,6 +72,16 @@ test("shows an error instead of an estimate for unsupported inputs", async ({ pa
   await expect(page.locator(".tax-amount")).toBeVisible();
 });
 
+test("shows the CPF rules for foreigners", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel(/Residency and CPF status/).selectOption("foreigner");
+  await expect(page.getByText("Foreigners cannot contribute to their own CPF account")).toBeVisible();
+  await expect(page.getByLabel("Own CPF cash top-up")).toHaveCount(0);
+  await expect(page.getByText("Foreigner cap: $35,700 a year.")).toBeVisible();
+  await expect(page.getByText("Advanced CPF settings")).toHaveCount(0);
+  await expect(page.locator(".tax-amount")).toBeVisible();
+});
+
 test("works on a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");

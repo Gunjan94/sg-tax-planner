@@ -10,7 +10,7 @@ from decimal import Decimal as D
 
 import pytest
 
-from sgtax import Parent, Profile, UnsupportedYearError, ValidationError, calculate, load_rules
+from sgtax import Parent, Profile, UnsupportedYearError, ValidationError, calculate, load_rules, plan
 from sgtax.tax import apply_relief_cap, gross_tax, marginal_rate
 
 # Cumulative "Gross Tax Payable" column of the IRAS resident rate table (YA 2024 onwards).
@@ -107,6 +107,32 @@ def test_srs_is_capped_by_residency():
     assert citizen.reliefs["srs_relief"] == D(15_300)
     assert foreigner.reliefs["srs_relief"] == D(35_700)
     assert foreigner.cpf_employee_contribution == D(0)
+
+
+def test_foreigner_cannot_use_own_cpf_topup_but_can_use_family_topup():
+    profile = Profile(
+        ya=2027,
+        age=35,
+        residency="foreigner",
+        monthly_salary=D(9000),
+        cpf_cash_topup_self=D(8_000),
+        cpf_cash_topup_family=D(8_000),
+        family_topup_eligible=True,
+    )
+    result = calculate(profile)
+    assert result.cpf_employee_contribution == D(0)
+    assert result.reliefs["cpf_cash_top_up_relief"] == D(8_000)
+    assert any(w.code == "OWN_CPF_TOPUP_NOT_ALLOWED" for w in result.warnings)
+    assert plan(profile)["options"][0]["room"] == D(0)
+    assert not any(o["action"] == "cpf_self" and o["useful_amount"] for o in plan(profile)["options"])
+
+
+def test_foreigner_cpf_override_is_ignored():
+    result = calculate(
+        Profile(ya=2027, age=35, residency="foreigner", monthly_salary=D(9000), cpf_employee_override=D(5000))
+    )
+    assert result.cpf_employee_contribution == D(0)
+    assert any(w.code == "CPF_NOT_APPLICABLE" for w in result.warnings)
 
 
 def test_life_insurance_relief_is_gap_between_cap_and_cpf():
