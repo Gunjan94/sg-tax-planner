@@ -52,6 +52,8 @@ def _room(profile: Profile, action: str) -> Decimal:
         )
         return max(ZERO, cap - profile.srs_contribution)
     if action == "cpf_self":
+        if profile.residency == "foreigner":
+            return ZERO
         room = max(ZERO, Decimal(topup["self_cap"]) - profile.cpf_cash_topup_self)
         if profile.sa_ra_topup_headroom is not None:
             room = min(room, profile.sa_ra_topup_headroom)

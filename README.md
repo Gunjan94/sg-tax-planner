@@ -1,82 +1,95 @@
-# sg-tax-planner
+# SG Tax Planner
 
-Singapore personal income tax calculator and year-end tax-saving planner.
+**Singapore income tax calculator and year-end tax-saving planner.**
 
-A deterministic tax engine with no dependencies, tested against IRAS figures. An AI explanation layer and a serverless AWS wrapper are being added on top, one milestone at a time.
+A privacy-first web app: enter a salary and family details, see tax payable, compare CPF and SRS options, then download a standalone report or save the inputs to reopen later. No account, no upload and no server-side storage.
 
-## Why this exists
+The project is built as a portfolio for Solution Architect and forward-deployed engineering work. It shows a working product first, the design decisions behind it, and the infrastructure, evaluation and customer-adaptation path behind the product.
 
-Employees in Singapore can still lower their tax bill before 31 December by topping up CPF or contributing to SRS. Whether that is worth it depends on the marginal tax bracket, the $80,000 relief cap, and how much cash gets locked away. Generic calculators show a tax figure, not that trade-off.
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/mobile.png">
+  <img src="docs/images/desktop.png" alt="SG Tax Planner desktop and mobile views">
+</picture>
 
-This project answers the planning question: **how much can I still save before the deadline, which action saves it, and what does it cost me in locked cash?**
+The interface is responsive: the mobile view uses one column and keeps the download actions available.
 
-## Design choice: the numbers never come from an LLM
+## Try the web app
 
-Tax maths is deterministic, so the engine is plain Python with `Decimal` money and no model in the loop. When the AI layer arrives (Milestone 3), it explains engine output in plain English and is never allowed to produce a figure. The explainer is checked against the engine's numbers before a reply is returned.
+Requires Node.js 20 or later.
 
 ```
-profile JSON ──► calculate() ──► Result ──► plan() ──► options, combined plan, sweet spots
-                      ▲
-                      └── src/sgtax/data/ya2027.json   (rates, reliefs, caps, sources, status)
+cd web
+npm ci
+npm run dev -- --host 127.0.0.1
 ```
 
-Rules are data. Adding a Year of Assessment means adding one JSON file with its sources and a status of `verified` or `provisional`. Provisional years put a warning on every result.
+Open the local URL printed by Vite. The example starts with a 35-year-old on $7,000 a month and a $14,000 bonus:
+
+- Estimated YA 2027 tax: **$3,168**
+- Own CPF top-up of $8,000: **saves $560**
+- SRS contribution of $15,300: **saves $1,071**
+- Both together: **tax becomes $1,537, a saving of $1,631**
+
+Everything runs in the browser. Use **Save inputs** to keep an editable JSON case, or **Download report** for a standalone HTML file that can be reopened offline, emailed or printed.
 
 ## Status
 
 | Milestone | Scope | State |
 |---|---|---|
-| 1 | Engine, planner, CLI, tests, CI | Done |
-| 2 | HTTP API on Lambda, CDK stack, Cognito | Planned |
-| 3 | Bedrock explainer with Guardrails and a number-check | Planned |
-| 4 | Web UI, saved scenarios, demo recording | Planned |
-| 5 | Evaluation suite and cost report from a real deployment | Planned |
+| 1 | Deterministic engine, planner, CLI and 53 Python tests | Done |
+| 2 | Browser app with income form, live results, report and saved inputs | Done |
+| 3 | Static hosting on a personal AWS account with CDK and CI deployment | Not started; no public deployment yet |
+| 4 | Bedrock explainer with Guardrails and a number-check | Planned |
+| 5 | Measured cost, latency and evaluation report from the deployed stack | Planned |
 
-Nothing is deployed yet. Milestones 2 to 5 are not claimed until they exist in this repo.
+## What it covers
 
-## Try it
-
-Requires [uv](https://docs.astral.sh/uv/).
-
-```
-git clone git@github.com:Gunjan94/sg-tax-planner.git
-cd sg-tax-planner
-uv run sgtax plan examples/employee_35.json --today 2026-12-17
-```
-
-The example is a 35-year-old on $7,000 a month with a $14,000 bonus, planning for YA 2027:
-
-| | Tax | Saved |
-|---|---|---|
-| Current tax | $3,168 | |
-| Top up own CPF by $8,000 | $2,608 | $560 |
-| Contribute $15,300 to SRS | $2,097 | $1,071 |
-| Both | $1,537 | $1,631 |
-
-Both together lock away $23,300 to save $1,631, so $21,669 of cash is tied up in retirement accounts. The planner reports that figure next to the saving.
-
-Other commands: `sgtax calc <profile.json>` returns the full computation with every relief itemised. Use `-` to read a profile from stdin.
-
-## What is modelled
-
-- Resident tax rates, YA 2026 and YA 2027
-- Earned Income Relief, CPF Relief (computed from salary and age), Spouse Relief, Qualifying Child Relief, Parent Relief
-- Life Insurance Relief, CPF Cash Top-up Relief (self and family), SRS Relief, donation deductions
+- Resident tax rates for YA 2026 and YA 2027
+- Earned Income Relief, CPF Relief, Spouse Relief, Qualifying Child Relief, Parent Relief
+- Life Insurance Relief, CPF Cash Top-up Relief (self and family), SRS Relief and donation deductions
 - The $80,000 overall relief cap
-- Citizen or PR versus foreigner SRS limits
+- Citizen/PR versus foreigner SRS limits
+- Foreigners: no employee CPF contribution and no own CPF top-up; eligible family CPF top-ups still supported
+- CPF ordinary wage ceiling and additional wage ceiling
+- Deadline, relief room, bracket sweet spots, tax saved and cash locked away
 
-Not modelled yet is listed in [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Read it before relying on any figure.
+The full list of gaps is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md). YA 2027 rules are provisional until IRAS publishes the calculator for that year.
 
-## How it is tested
+## Design: numbers come from code, never from an AI
+
+Tax is deterministic, so the calculation engine is plain code with no model in the loop. Any future AI explanation will quote the engine's result, and its figures will be checked before being returned.
+
+The browser app runs a TypeScript implementation of the engine. The Python package is the reference implementation and CLI. Both read the same versioned rule files in `src/sgtax/data/`. A golden fixture generated from the Python engine checks the browser engine for 14 cases, including CPF ceilings, family reliefs, the relief cap, foreign SRS limits, foreigner-owned CPF top-ups and bracket-edge planning.
+
+Rules are data, not scattered constants. Each file carries its source URLs, verification date and `verified` or `provisional` status. Supporting a new Year of Assessment means adding a file and golden tests, not rewriting the UI.
+
+## Verify it
+
+Python engine and CLI:
 
 ```
 uv run --group dev pytest
 ```
 
-- Gross tax is checked at every bracket edge against the cumulative column of the IRAS rate table.
-- The IRAS worked example for the relief cap is a test case.
-- Planner savings are cross-checked by re-running the calculator on the modified profile, so a recommendation and the calculator cannot disagree.
-- Profile examples in the tests have the arithmetic written out in comments.
+Browser engine parity and web UI tests:
+
+```
+cd web
+npm test
+npx playwright install chromium
+npm run test:e2e
+```
+
+The Playwright suite covers editing figures, downloading the report and inputs, re-importing a saved case, foreigner CPF handling, unsupported-input errors and the mobile layout. CI runs linting, Python tests, browser tests and the production build.
+
+## CLI
+
+The original command-line interface is still available:
+
+```
+uv run sgtax plan examples/employee_35.json --today 2026-12-17
+uv run sgtax calc examples/employee_35.json
+```
 
 ## Sources
 
@@ -84,15 +97,13 @@ uv run --group dev pytest
 - IRAS YA 2026 income tax calculator for resident individuals (relief amounts and limits)
 - CPF Board: [contribution rates from 1 January 2026](https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/CPFcontributionratesfrom1Jan2026.pdf)
 
-Each rules file lists its own sources and verification date.
+## Architecture
 
-## Architecture and roadmap
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for decisions, the target AWS design and the path to customer deployment.
 
 ## Disclaimer
 
-An estimate for planning. This is not tax or financial advice. Check figures with IRAS and your SRS or CPF provider before acting.
+An estimate for planning, not tax or financial advice. Check figures with IRAS and your SRS or CPF provider before acting.
 
 ## Licence
 

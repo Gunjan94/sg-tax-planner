@@ -79,7 +79,15 @@ def calculate(profile: Profile) -> Result:
     # ---- Reliefs ----------------------------------------------------------
     cpf_contribution = employee_cpf(profile, rules)
     if profile.cpf_employee_override is not None:
-        warnings.append(Warning_("CPF_OVERRIDE", "Employee CPF was supplied by the caller, not computed."))
+        if profile.residency == "foreigner":
+            warnings.append(
+                Warning_(
+                    "CPF_NOT_APPLICABLE",
+                    "Foreigners cannot contribute to CPF, so the employee CPF amount is ignored.",
+                )
+            )
+        else:
+            warnings.append(Warning_("CPF_OVERRIDE", "Employee CPF was supplied by the caller, not computed."))
 
     reliefs: dict[str, Decimal] = {}
 
@@ -126,7 +134,9 @@ def calculate(profile: Profile) -> Result:
         reliefs["life_insurance_relief"] = life
 
     topup = rules.section("cpf_cash_top_up")
-    self_topup = min(profile.cpf_cash_topup_self, Decimal(topup["self_cap"]))
+    self_topup = (
+        Decimal(0) if profile.residency == "foreigner" else min(profile.cpf_cash_topup_self, Decimal(topup["self_cap"]))
+    )
     family_topup = ZERO
     if profile.cpf_cash_topup_family:
         if profile.family_topup_eligible:
@@ -141,7 +151,16 @@ def calculate(profile: Profile) -> Result:
     if self_topup + family_topup:
         reliefs["cpf_cash_top_up_relief"] = self_topup + family_topup
     if profile.cpf_cash_topup_self > self_topup:
-        warnings.append(Warning_("SELF_TOPUP_CAPPED", f"Self top-up relief is capped at ${topup['self_cap']:,}."))
+        if profile.residency == "foreigner":
+            warnings.append(
+                Warning_(
+                    "OWN_CPF_TOPUP_NOT_ALLOWED",
+                    "Foreigners cannot contribute to their own CPF account, so this top-up is ignored. "
+                    "A top-up to an eligible family member's CPF account can still qualify.",
+                )
+            )
+        else:
+            warnings.append(Warning_("SELF_TOPUP_CAPPED", f"Self top-up relief is capped at ${topup['self_cap']:,}."))
 
     srs_cap = Decimal(
         rules.section("srs")["cap_foreigner" if profile.residency == "foreigner" else "cap_citizen_or_spr"]

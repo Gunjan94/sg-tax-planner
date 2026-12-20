@@ -8,6 +8,11 @@ Read this before trusting a figure. Each item is either a simplification or a fe
 - **CPF for income year 2025** (YA 2026) is loaded only for age 55 and below. Other ages need `cpf_employee_override`.
 - CPF rate changes for employees above 55 from 1 January 2027 apply to wages earned in 2027, which belong to YA 2028. YA 2028 is not supported.
 
+## Residency rules
+
+- Foreigners are treated as non-Citizens/non-PRs: employee CPF is zero and an own CPF cash top-up is excluded. Non-SC/PR CPF accounts were closed from 1 April 2024. A cash top-up to an eligible family member's CPF account remains modelled.
+- The foreigner SRS cap of $35,700 is modelled. SRS rules on withdrawals, account suspension and operator cut-off dates are not.
+
 ## Not modelled yet
 
 - Working Mother's Child Relief, Grandparent Caregiver Relief, Sibling Relief (Disability), NSman reliefs, Foreign Domestic Worker Levy Relief, Parenthood Tax Rebate
