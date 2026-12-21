@@ -105,6 +105,3 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for decisions, the target AWS d
 
 An estimate for planning, not tax or financial advice. Check figures with IRAS and your SRS or CPF provider before acting.
 
-## Licence
-
-MIT
