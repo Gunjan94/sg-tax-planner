@@ -3,7 +3,7 @@
     uv run python scripts/make_golden.py
 
 The browser engine is tested against this file (web/tests/engine.test.ts) and
-tests/test_golden.py checks that the committed file matches this script.
+tests/test_validation.py checks that the committed file matches this script.
 To add a case, add an entry to CASES and run the script.
 """
 

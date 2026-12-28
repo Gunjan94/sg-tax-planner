@@ -24,6 +24,7 @@ BAD_PROFILES = {
     "months_float": {"ya": 2027, "age": 35, "months_employed": 5.5},
     "children_string": {"ya": 2027, "age": 35, "children": "2"},
     "children_negative": {"ya": 2027, "age": 35, "children": -2},
+    "children_1000": {"ya": 2027, "age": 35, "children": 1000},
     "children_disability_float": {"ya": 2027, "age": 35, "children": 2, "children_with_disability": 1.5},
     "spouse_supported_string": {"ya": 2027, "age": 35, "spouse_supported": "false"},
     "has_disability_int": {"ya": 2027, "age": 35, "has_disability": 1},

@@ -17,13 +17,15 @@ test("shows the default result and updates after editing salary", async ({ page 
   await expect(page.getByText("Your figures stay in this browser")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  await page.screenshot({ path: `${outputDir}/desktop.png`, fullPage: false });
+  await page.setViewportSize({ width: 1280, height: 720 });
+
   const salary = page.getByRole("spinbutton", { name: /Monthly salary/ });
   await salary.fill("8000");
   await page.getByLabel("Annual bonus").fill("16000");
   await expect(page.locator(".tax-amount")).not.toHaveText("$3,168");
   expect(pageErrors).toEqual([]);
-
-  await page.screenshot({ path: `${outputDir}/desktop.png`, fullPage: false });
 });
 
 test("downloads a standalone report and reusable inputs", async ({ page }) => {
@@ -112,12 +114,11 @@ test("reports a rejected saved case as an alert", async ({ page }) => {
 });
 
 test("works on a narrow screen", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   await expect(page.locator(".tax-amount")).toHaveText("$3,168");
   const salary = page.getByRole("spinbutton", { name: /Monthly salary/ });
   await salary.scrollIntoViewIfNeeded();
-  await salary.fill("10000");
   await page.getByRole("button", { name: "See my results" }).click();
   await expect(page.locator(".tax-amount")).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

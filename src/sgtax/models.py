@@ -106,8 +106,8 @@ class Profile:
                 raise ValidationError(f"{f.name} must not be negative")
             if isinstance(v, Decimal) and v > MAX_MONEY:
                 raise ValidationError(f"{f.name} must not exceed {MAX_MONEY:,}")
-        if self.children < 0:
-            raise ValidationError("children must not be negative")
+        if not 0 <= self.children <= 10:
+            raise ValidationError("children must be between 0 and 10")
         if self.children_with_disability > self.children:
             raise ValidationError("children_with_disability cannot exceed children")
 

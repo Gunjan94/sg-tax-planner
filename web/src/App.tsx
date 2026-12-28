@@ -447,7 +447,7 @@ export default function App() {
                   label="Annual bonus"
                   value={profile.annualBonus}
                   onChange={(value) => update("annualBonus", value)}
-                  hint="Additional wages, usually AWS or variable bonus."
+                  hint="Additional wages, usually the Annual Wage Supplement (13th month) or a variable bonus."
                 />
               </div>
               <div className="field-grid two">
@@ -495,7 +495,7 @@ export default function App() {
                 label="I support my spouse"
                 checked={profile.spouseSupported}
                 onChange={(checked) => update("spouseSupported", checked)}
-                hint="Spouse income must not exceed $8,000 for this relief."
+                hint="Spouse income must not exceed $8,000, unless your spouse has a disability."
               />
               {profile.spouseSupported && (
                 <div className="nested-fields">

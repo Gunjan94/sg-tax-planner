@@ -34,7 +34,7 @@ Everything runs in the browser. Use **Save inputs** to keep an editable JSON cas
 
 | Milestone | Scope | State |
 |---|---|---|
-| 1 | Deterministic engine, planner, CLI and 139 Python tests | Done |
+| 1 | Deterministic engine, planner, CLI and 142 Python tests | Done |
 | 2 | Browser app with income form, live results, report and saved inputs | Done |
 
 ## What it covers
