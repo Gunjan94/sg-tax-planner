@@ -1,8 +1,7 @@
 """Deterministic tax computation for a Singapore tax resident individual.
 
 No network calls, no randomness, no LLM. The same input always gives the same
-output, so it can be tested against IRAS worked examples and used as the source
-of truth that any AI explanation must quote.
+output, so it can be tested against IRAS worked examples.
 """
 
 from __future__ import annotations
@@ -10,7 +9,7 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 from .cpf import employee_cpf
-from .models import Profile, Result, Warning_
+from .models import Profile, Result, ValidationError, Warning_
 from .rules import Rules, load_rules
 
 ZERO = Decimal(0)
@@ -100,7 +99,8 @@ def calculate(profile: Profile) -> Result:
 
     spouse = rules.section("spouse_relief")
     if profile.spouse_supported:
-        if profile.spouse_income <= Decimal(spouse["spouse_income_limit"]):
+        # The income limit does not apply when claiming Spouse Relief (Disability).
+        if profile.spouse_has_disability or profile.spouse_income <= Decimal(spouse["spouse_income_limit"]):
             amount = spouse["disability_amount"] if profile.spouse_has_disability else spouse["amount"]
             reliefs["spouse_relief"] = Decimal(amount)
         else:
@@ -115,13 +115,10 @@ def calculate(profile: Profile) -> Result:
         reliefs["qualifying_child_relief"] = qcr_total
 
     parent_rules = rules.section("parent_relief")
-    claimed_parents = profile.parents[: parent_rules["max_dependants"]]
     if len(profile.parents) > parent_rules["max_dependants"]:
-        warnings.append(
-            Warning_("PARENT_RELIEF_LIMIT", f"Parent Relief is limited to {parent_rules['max_dependants']} dependants.")
-        )
+        raise ValidationError(f"Parent Relief supports up to {parent_rules['max_dependants']} dependants")
     parent_total = ZERO
-    for p in claimed_parents:
+    for p in profile.parents:
         key = ("disability_" if p.disability else "") + ("living_with" if p.living_with_taxpayer else "not_living_with")
         parent_total += Decimal(parent_rules[key])
     if parent_total:

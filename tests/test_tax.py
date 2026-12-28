@@ -211,3 +211,12 @@ def test_from_dict_parses_parents_and_decimals():
     )
     assert p.monthly_salary == D("5000.50")
     assert p.parents[0].living_with_taxpayer
+
+
+def test_employee_cpf_is_floored_to_the_whole_dollar_each_month():
+    # 20% x 7,999 = 1,599.80, floored to 1,599 a month; x 12 = 19,188 (not 19,197.60).
+    r = calculate(Profile(ya=2027, age=35, monthly_salary=D(7999)))
+    assert r.cpf_employee_contribution == D(19_188)
+    # Bonus is floored once: 20% x 1,111.11 = 222.222 -> 222.
+    r = calculate(Profile(ya=2027, age=28, monthly_salary=D("3333.33"), annual_bonus=D("1111.11")))
+    assert r.cpf_employee_contribution == D(666) * 12 + D(222)

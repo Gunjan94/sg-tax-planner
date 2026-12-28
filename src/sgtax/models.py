@@ -9,6 +9,11 @@ from typing import Any, Literal
 Residency = Literal["citizen_or_spr", "foreigner"]
 
 
+MAX_MONEY = Decimal(10_000_000)  # same limit as the browser engine
+INT_FIELDS = ("ya", "age", "months_employed", "children", "children_with_disability")
+BOOL_FIELDS = ("has_disability", "spouse_supported", "spouse_has_disability", "family_topup_eligible")
+
+
 class ValidationError(ValueError):
     """Raised for input the engine cannot compute a trustworthy answer for."""
 
@@ -27,6 +32,11 @@ def money(value: Any, name: str = "value") -> Decimal:
 class Parent:
     living_with_taxpayer: bool = False
     disability: bool = False
+
+    def __post_init__(self) -> None:
+        for f in fields(self):
+            if type(getattr(self, f.name)) is not bool:
+                raise ValidationError(f"parent {f.name} must be true or false")
 
 
 @dataclass(frozen=True)
@@ -76,6 +86,14 @@ class Profile:
     family_topup_eligible: bool = False
 
     def __post_init__(self) -> None:
+        for name in INT_FIELDS:
+            if type(getattr(self, name)) is not int:
+                raise ValidationError(f"{name} must be a whole number")
+        for name in BOOL_FIELDS:
+            if type(getattr(self, name)) is not bool:
+                raise ValidationError(f"{name} must be true or false")
+        if not isinstance(self.parents, tuple) or not all(isinstance(p, Parent) for p in self.parents):
+            raise ValidationError("parents must be a list of parent objects")
         if not 16 <= self.age <= 110:
             raise ValidationError("age must be between 16 and 110")
         if not 0 <= self.months_employed <= 12:
@@ -86,11 +104,17 @@ class Profile:
             v = getattr(self, f.name)
             if isinstance(v, Decimal) and v < 0:
                 raise ValidationError(f"{f.name} must not be negative")
+            if isinstance(v, Decimal) and v > MAX_MONEY:
+                raise ValidationError(f"{f.name} must not exceed {MAX_MONEY:,}")
+        if self.children < 0:
+            raise ValidationError("children must not be negative")
         if self.children_with_disability > self.children:
             raise ValidationError("children_with_disability cannot exceed children")
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Profile:
+        if not isinstance(data, dict):
+            raise ValidationError("profile must be a JSON object")
         known = {f.name: f for f in fields(cls)}
         unknown = set(data) - set(known)
         if unknown:
@@ -100,7 +124,7 @@ class Profile:
         kwargs: dict[str, Any] = {}
         for name, value in data.items():
             if name == "parents":
-                kwargs[name] = tuple(Parent(**p) for p in value)
+                kwargs[name] = _parents_from_list(value)
             elif name == "cpf_employee_override" or name == "sa_ra_topup_headroom":
                 kwargs[name] = None if value is None else money(value, name)
             elif isinstance(known[name].default, Decimal):
@@ -108,6 +132,17 @@ class Profile:
             else:
                 kwargs[name] = value
         return cls(**kwargs)
+
+
+def _parents_from_list(value: Any) -> tuple[Parent, ...]:
+    if not isinstance(value, list) or not all(isinstance(p, dict) for p in value):
+        raise ValidationError("parents must be a list of objects")
+    allowed = {f.name for f in fields(Parent)}
+    for p in value:
+        unknown = set(p) - allowed
+        if unknown:
+            raise ValidationError(f"Unknown parent fields: {', '.join(sorted(unknown))}")
+    return tuple(Parent(**p) for p in value)
 
 
 @dataclass
