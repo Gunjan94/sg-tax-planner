@@ -12,6 +12,23 @@ const RELIEF_LABELS: Record<string, string> = {
   srsRelief: "SRS Relief",
 };
 
+export const RESIDENCY_LABELS: Record<ProfileInput["residency"], string> = {
+  citizen_or_spr: "Singapore Citizen or PR",
+  foreigner: "Foreigner, tax resident (183+ days in Singapore)",
+};
+
+export const NON_RESIDENT_NOTE = "Non-residents are not supported.";
+
+export const NOT_INCLUDED = [
+  "Working Mother's Child Relief (WMCR)",
+  "NSman reliefs",
+  "Grandparent Caregiver Relief",
+  "Foreign Domestic Worker Levy (FDWL) Relief",
+  "Parenthood Tax Rebate",
+];
+
+export const LIMITATIONS_URL = "https://github.com/Gunjan94/sg-tax-planner/blob/main/docs/LIMITATIONS.md";
+
 const ACTION_LABELS: Record<string, string> = {
   cpf_self: "Top up your own CPF",
   srs: "Contribute to SRS",
@@ -30,10 +47,7 @@ function inputRows(profile: ProfileInput): string {
   const items: Array<[string, string]> = [
     ["Year of Assessment", String(profile.ya)],
     ["Age in income year", String(profile.age)],
-    [
-      "Residency",
-      profile.residency === "foreigner" ? "Foreigner (not Singapore Citizen or PR)" : "Singapore Citizen or PR",
-    ],
+    ["Residency", RESIDENCY_LABELS[profile.residency]],
     ["Monthly salary before CPF", formatMoney(Math.round(profile.monthlySalary * 100))],
     ["Months worked", String(profile.monthsEmployed)],
     ["Annual bonus / additional wages", formatMoney(Math.round(profile.annualBonus * 100))],
@@ -87,6 +101,7 @@ export function buildReportHtml(
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
 <style>
@@ -159,6 +174,10 @@ ${warnings ? `<section class="warning"><h2>Assumptions and checks</h2><ul>${warn
   <table>${inputRows(profile)}</table>
 </section>
 <section>
+  <h2>Not included</h2>
+  <p class="note">${escapeHtml(NON_RESIDENT_NOTE)} Reliefs not modelled: ${escapeHtml(NOT_INCLUDED.join(", "))}. See the project's docs/LIMITATIONS.md for the full list.</p>
+</section>
+<section>
   <h2>Keep this report</h2>
   <p class="note">This is a standalone file with no external dependencies. It can be reopened offline and printed with your browser. Use the separate Save inputs button in SG Tax Planner to keep an editable copy of your figures.</p>
   <p class="note">${escapeHtml(taxPlan.disclaimer)}</p>
@@ -188,6 +207,8 @@ export function downloadInputs(profile: ProfileInput): void {
   downloadText(`sg-tax-inputs-ya${profile.ya}.json`, content, "application/json");
 }
 
+const FLAG_FIELDS = ["hasDisability", "spouseSupported", "spouseHasDisability", "familyTopupEligible"] as const;
+
 export function parseInputs(text: string): ProfileInput {
   let data: unknown;
   try {
@@ -195,16 +216,33 @@ export function parseInputs(text: string): ProfileInput {
   } catch {
     throw new Error("This file is not valid JSON.");
   }
-  const root = data as { type?: string; profile?: Partial<ProfileInput> };
+  const root = data as { type?: string; profile?: Record<string, unknown> };
   if (root?.type !== "sg-tax-planner-inputs" || !root.profile || typeof root.profile !== "object") {
     throw new Error("Choose an inputs file downloaded from SG Tax Planner.");
   }
-  const merged = { ...defaultProfileForImport(), ...root.profile };
-  if (!Array.isArray(merged.parents) || merged.parents.length > 2) {
-    throw new Error("The saved file has invalid dependant details.");
+  // Copy only known fields, so unexpected keys in the file are ignored.
+  const defaults = defaultProfileForImport();
+  const merged: Record<string, unknown> = { ...defaults };
+  for (const key of Object.keys(defaults)) {
+    if (root.profile[key] !== undefined) merged[key] = root.profile[key];
   }
-  calculate(merged);
-  return merged;
+  const profile = merged as unknown as ProfileInput;
+  if (typeof profile.ya !== "number") throw new Error("The saved file has an invalid Year of Assessment.");
+  if (profile.residency !== "citizen_or_spr" && profile.residency !== "foreigner") {
+    throw new Error("The saved file has an invalid residency.");
+  }
+  for (const key of FLAG_FIELDS) {
+    if (typeof profile[key] !== "boolean") throw new Error("The saved file has an invalid yes/no field.");
+  }
+  const parentsOk =
+    Array.isArray(profile.parents) &&
+    profile.parents.length <= 2 &&
+    profile.parents.every(
+      (p) => p !== null && typeof p === "object" && typeof p.livingWithTaxpayer === "boolean" && typeof p.disability === "boolean",
+    );
+  if (!parentsOk) throw new Error("The saved file has invalid dependant details.");
+  calculate(profile);
+  return profile;
 }
 
 function defaultProfileForImport(): ProfileInput {
