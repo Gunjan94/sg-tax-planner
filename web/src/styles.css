@@ -204,6 +204,10 @@ main {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.field-grid.two.wide-first {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
 .field {
   display: flex;
   min-width: 0;
@@ -840,7 +844,8 @@ footer a {
     border-radius: 16px;
   }
 
-  .field-grid.two {
+  .field-grid.two,
+  .field-grid.two.wide-first {
     grid-template-columns: 1fr;
   }
 
@@ -955,6 +960,10 @@ footer a {
   cursor: pointer;
   font-size: 12px;
   font-weight: 700;
+}
+
+.rule-warnings a {
+  color: inherit;
 }
 
 .rule-warnings p {

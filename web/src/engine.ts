@@ -281,13 +281,14 @@ function employeeCpf(profile: ProfileInput, rules: Rules): number {
       `No verified CPF rate for age ${profile.age} in income year ${cpf.income_year}. Enter the employee CPF contribution manually.`,
     );
   }
-  const rate = Number(band.employee_rate);
-  const monthlySubject = Math.min(profile.monthlySalary, cpf.ow_ceiling_monthly);
-  const monthlyShare = Math.floor(money(monthlySubject) * rate);
-  const owTotalSubject = monthlySubject * profile.monthsEmployed;
-  const awRoom = Math.max(0, cpf.annual_wage_ceiling - owTotalSubject);
-  const awSubject = Math.min(profile.annualBonus, awRoom);
-  const awShare = Math.floor(money(awSubject) * rate);
+  // Employee share is floored to the whole dollar, as the CPF Board requires. Work in
+  // integer cents and basis points so the floor is exact.
+  const rateBp = Math.round(Number(band.employee_rate) * 10_000);
+  const floorToDollar = (cents: number) => Math.floor((cents * rateBp) / 1_000_000) * 100;
+  const monthlySubject = Math.min(money(profile.monthlySalary), money(cpf.ow_ceiling_monthly));
+  const monthlyShare = floorToDollar(monthlySubject);
+  const awRoom = Math.max(0, money(cpf.annual_wage_ceiling) - monthlySubject * profile.monthsEmployed);
+  const awShare = floorToDollar(Math.min(money(profile.annualBonus), awRoom));
   return monthlyShare * profile.monthsEmployed + awShare;
 }
 
@@ -362,7 +363,8 @@ export function calculate(profile: ProfileInput): TaxResult {
 
   if (profile.spouseSupported) {
     const spouse = rules.spouse_relief;
-    if (money(profile.spouseIncome) <= money(spouse.spouse_income_limit)) {
+    // The income limit does not apply when claiming Spouse Relief (Disability).
+    if (profile.spouseHasDisability || money(profile.spouseIncome) <= money(spouse.spouse_income_limit)) {
       reliefs.spouseRelief = money(profile.spouseHasDisability ? spouse.disability_amount : spouse.amount);
     } else {
       warnings.push({

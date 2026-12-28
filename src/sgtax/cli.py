@@ -27,7 +27,7 @@ def main(argv: list[str] | None = None) -> int:
             out = calculate(profile)
         else:
             out = plan(profile, today=date.fromisoformat(args.today) if args.today else None)
-    except (ValidationError, UnsupportedYearError, OSError, json.JSONDecodeError) as exc:
+    except (ValidationError, UnsupportedYearError, OSError, json.JSONDecodeError, TypeError, ArithmeticError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

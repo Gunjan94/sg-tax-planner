@@ -1,7 +1,12 @@
 {
   "name": "sg-tax-planner-web",
+  "description": "Singapore personal income tax calculator and year-end tax-saving planner. Runs in the browser.",
+  "license": "MIT",
   "private": true,
   "version": "0.1.0",
+  "engines": {
+    "node": ">=20"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

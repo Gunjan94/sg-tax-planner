@@ -11,7 +11,15 @@ import {
   type TaxPlan,
   type TaxResult,
 } from "./engine";
-import { downloadInputs, downloadReport, parseInputs } from "./report";
+import {
+  downloadInputs,
+  downloadReport,
+  LIMITATIONS_URL,
+  NON_RESIDENT_NOTE,
+  NOT_INCLUDED,
+  parseInputs,
+  RESIDENCY_LABELS,
+} from "./report";
 import "./styles.css";
 
 const RELIEF_LABELS: Record<string, string> = {
@@ -387,10 +395,14 @@ export default function App() {
                 Reset example
               </button>
             </div>
-            {importError && <p className="form-error">{importError}</p>}
+            {importError && (
+              <p className="form-error" role="alert">
+                {importError}
+              </p>
+            )}
 
             <Section title="Your situation" description="For the calendar year before the Year of Assessment.">
-              <div className="field-grid two">
+              <div className="field-grid two wide-first">
                 <label className="field">
                   <span className="field-label">Year of Assessment</span>
                   <select value={profile.ya} onChange={(event) => update("ya", Number(event.target.value))}>
@@ -400,16 +412,17 @@ export default function App() {
                 </label>
                 <NumberField label="Age in income year" value={profile.age} min={16} max={110} onChange={(value) => update("age", value)} />
               </div>
-              <div className="field-grid two">
+              <div className="field-grid">
                 <label className="field">
                   <span className="field-label">Residency and CPF status</span>
                   <select
                     value={profile.residency}
                     onChange={(event) => update("residency", event.target.value as ProfileInput["residency"])}
                   >
-                    <option value="citizen_or_spr">Singapore Citizen or PR</option>
-                    <option value="foreigner">Foreigner (not Citizen or PR)</option>
+                    <option value="citizen_or_spr">{RESIDENCY_LABELS.citizen_or_spr}</option>
+                    <option value="foreigner">{RESIDENCY_LABELS.foreigner}</option>
                   </select>
+                  <span className="field-hint">{NON_RESIDENT_NOTE}</span>
                 </label>
                 <div className="check-stack">
                   <CheckField
@@ -434,7 +447,7 @@ export default function App() {
                   label="Annual bonus"
                   value={profile.annualBonus}
                   onChange={(value) => update("annualBonus", value)}
-                  hint="Additional wages, usually AWS or variable bonus."
+                  hint="Additional wages, usually the Annual Wage Supplement (13th month) or a variable bonus."
                 />
               </div>
               <div className="field-grid two">
@@ -482,7 +495,7 @@ export default function App() {
                 label="I support my spouse"
                 checked={profile.spouseSupported}
                 onChange={(checked) => update("spouseSupported", checked)}
-                hint="Spouse income must not exceed $8,000 for this relief."
+                hint="Spouse income must not exceed $8,000, unless your spouse has a disability."
               />
               {profile.spouseSupported && (
                 <div className="nested-fields">
@@ -623,17 +636,25 @@ export default function App() {
                 </button>
               </div>
             </div>
-            {error && <div className="error-banner">{error}</div>}
+            {error && (
+              <div className="error-banner" role="alert">
+                {error}
+              </div>
+            )}
             {result && taxPlan ? (
               <>
-                {taxPlan.warnings.length > 0 && (
-                  <details className="rule-warnings">
-                    <summary>{taxPlan.rulesStatus === "provisional" ? "Provisional tax rules" : "Assumptions and checks"}</summary>
-                    {taxPlan.warnings.map((warning) => (
-                      <p key={warning.code}>{warning.message}</p>
-                    ))}
-                  </details>
-                )}
+                <details className="rule-warnings">
+                  <summary>{taxPlan.rulesStatus === "provisional" ? "Provisional tax rules" : "Assumptions and checks"}</summary>
+                  {taxPlan.warnings.map((warning) => (
+                    <p key={warning.code}>{warning.message}</p>
+                  ))}
+                  <p>
+                    <strong>Not included:</strong> {NOT_INCLUDED.join(", ")}. {NON_RESIDENT_NOTE}{" "}
+                    <a href={LIMITATIONS_URL} target="_blank" rel="noreferrer">
+                      Full list of limitations
+                    </a>
+                  </p>
+                </details>
                 <ResultSummary result={result} />
                 <section className="result-card">
                   <h2>Tax breakdown</h2>

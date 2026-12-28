@@ -1,7 +1,7 @@
 [project]
 name = "sgtax"
 version = "0.1.0"
-description = "Singapore personal income tax calculator and tax-saving planner. Deterministic core, serverless AWS wrapper."
+description = "Singapore personal income tax calculator and year-end tax-saving planner. Deterministic Python engine, CLI and a private in-browser UI."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

@@ -7,6 +7,8 @@ const outputDir = process.env.SG_TAX_SCREENSHOTS ?? "test-results";
 test("shows the default result and updates after editing salary", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
+  // A Content-Security-Policy violation is logged as a console error.
+  page.on("console", (message) => message.type() === "error" && pageErrors.push(message.text()));
   await page.goto("/");
 
   await expect(page.getByRole("heading", { name: "Know your tax. Plan your next move." })).toBeVisible();
@@ -15,13 +17,15 @@ test("shows the default result and updates after editing salary", async ({ page 
   await expect(page.getByText("Your figures stay in this browser")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  await page.screenshot({ path: `${outputDir}/desktop.png`, fullPage: false });
+  await page.setViewportSize({ width: 1280, height: 720 });
+
   const salary = page.getByRole("spinbutton", { name: /Monthly salary/ });
   await salary.fill("8000");
   await page.getByLabel("Annual bonus").fill("16000");
   await expect(page.locator(".tax-amount")).not.toHaveText("$3,168");
   expect(pageErrors).toEqual([]);
-
-  await page.screenshot({ path: `${outputDir}/desktop.png`, fullPage: false });
 });
 
 test("downloads a standalone report and reusable inputs", async ({ page }) => {
@@ -38,6 +42,8 @@ test("downloads a standalone report and reusable inputs", async ({ page }) => {
   expect(html).toContain("Inputs used");
   expect(html).toContain("Year-end plan");
   expect(html).not.toContain("<script");
+  expect(html).toContain("Content-Security-Policy");
+  expect(html).toContain("Non-residents are not supported");
 
   const reportPage = await page.context().newPage();
   await reportPage.goto(`file://${reportPath}`);
@@ -61,7 +67,7 @@ test("shows an error instead of an estimate for unsupported inputs", async ({ pa
   await page.goto("/");
   await page.getByLabel("Year of Assessment").selectOption("2026");
   await page.getByRole("spinbutton", { name: "Age in income year" }).fill("58");
-  await expect(page.locator(".error-banner")).toContainText("Enter the employee CPF contribution manually");
+  await expect(page.getByRole("alert")).toContainText("Enter the employee CPF contribution manually");
   await expect(page.locator(".tax-amount")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Download report" }).first()).toBeDisabled();
 
@@ -82,13 +88,37 @@ test("shows the CPF rules for foreigners", async ({ page }) => {
   await expect(page.locator(".tax-amount")).toBeVisible();
 });
 
+test("says who the estimate is for and what it leaves out", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("Non-residents are not supported.").first()).toBeVisible();
+  await expect(page.getByRole("option", { name: "Foreigner, tax resident (183+ days in Singapore)" })).toBeAttached();
+
+  await page.getByText("Provisional tax rules").click();
+  const notIncluded = page.locator(".rule-warnings", { hasText: "Not included" });
+  await expect(notIncluded).toContainText("Working Mother's Child Relief");
+  await expect(notIncluded).toContainText("Parenthood Tax Rebate");
+  await expect(notIncluded.getByRole("link", { name: "Full list of limitations" })).toHaveAttribute(
+    "href",
+    /docs\/LIMITATIONS\.md$/,
+  );
+});
+
+test("reports a rejected saved case as an alert", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "bad.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ type: "sg-tax-planner-inputs", version: 1, profile: { residency: "alien" } })),
+  });
+  await expect(page.getByRole("alert")).toContainText("invalid residency");
+});
+
 test("works on a narrow screen", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   await expect(page.locator(".tax-amount")).toHaveText("$3,168");
   const salary = page.getByRole("spinbutton", { name: /Monthly salary/ });
   await salary.scrollIntoViewIfNeeded();
-  await salary.fill("10000");
   await page.getByRole("button", { name: "See my results" }).click();
   await expect(page.locator(".tax-amount")).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

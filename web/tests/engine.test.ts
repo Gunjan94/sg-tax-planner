@@ -19,8 +19,8 @@ function profile(raw: Record<string, unknown>): ProfileInput {
 const cases = golden as Array<{
   name: string;
   profile: Record<string, unknown>;
-  result: Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
-  plan: Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  result: Record<string, any>;
+  plan: Record<string, any>;
 }>;
 
 describe("Python engine parity", () => {
